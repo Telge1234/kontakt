@@ -1,0 +1,483 @@
+{% comment %}
+  Kontakt Seite Template für Shopify
+  Verwendung: Als Page Template in Shopify hochladen
+  Optimiert für: SEO, Performance und Conversion
+{% endcomment %}
+
+{% assign page_title = page.title | default: 'Kontakt' %}
+{% assign page_description = page.content | strip_html | truncate: 160 | default: 'Kontaktieren Sie uns bei Fragen zu unseren Produkten. Wir sind gerne für Sie da!' %}
+
+<!-- SEO Meta Tags -->
+{% if page.metafields.seo.title %}
+  {% assign seo_title = page.metafields.seo.title %}
+{% else %}
+  {% assign seo_title = page_title %}
+{% endif %}
+
+{% if page.metafields.seo.description %}
+  {% assign seo_description = page.metafields.seo.description %}
+{% else %}
+  {% assign seo_description = page_description %}
+{% endif %}
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "{{ seo_title }}",
+  "description": "{{ seo_description }}",
+  "url": "{{ shop.url }}{{ page.url }}",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "{{ shop.name }}",
+    "url": "{{ shop.url }}",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+49-5921-879-173-0",
+      "contactType": "customer service",
+      "availableLanguage": "German",
+      "hoursAvailable": "Mo-Fr 09:00-17:00"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "DE",
+      "addressLocality": "{{ page.metafields.custom.city | default: 'Nordhorn' }}",
+      "postalCode": "{{ page.metafields.custom.postal_code }}",
+      "streetAddress": "{{ page.metafields.custom.street_address }}"
+    }
+  }
+}
+</script>
+
+<div class="kontakt-wrapper">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="page-title">{{ page_title }}</h1>
+          {% if page.metafields.custom.hero_subtitle %}
+            <p class="hero-subtitle">{{ page.metafields.custom.hero_subtitle | default: 'Wir sind für Sie da!' }}</p>
+          {% endif %}
+          {% if page.content != blank %}
+            <div class="hero-description">
+              {{ page.content }}
+            </div>
+          {% else %}
+            <div class="hero-description">
+              <p>Haben Sie Fragen zu unseren Produkten oder benötigen Sie Unterstützung? Unser freundliches Team steht Ihnen gerne zur Verfügung.</p>
+            </div>
+          {% endif %}
+        </div>
+        
+        {% if page.metafields.custom.hero_image %}
+          <div class="hero-image">
+            <img src="{{ page.metafields.custom.hero_image | img_url: 'master' }}" 
+                 alt="{{ page.metafields.custom.hero_image_alt | default: 'Kontakt Hero Bild' }}"
+                 loading="eager">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontaktmöglichkeiten Section -->
+  <section class="contact-methods-section">
+    <div class="container">
+      <h2 class="section-title">So erreichen Sie uns</h2>
+      
+      <div class="contact-methods-grid">
+        <!-- Telefon Support -->
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92V19.92C22 20.52 21.52 21 20.92 21C10.4 21 2 12.6 2 2.08C2 1.48 2.48 1 3.08 1H6.08C6.68 1 7.16 1.48 7.16 2.08C7.16 3.4 7.35 4.67 7.72 5.86C7.84 6.22 7.74 6.61 7.47 6.88L5.9 8.45C7.07 10.76 8.24 11.93 10.55 13.1L12.12 11.53C12.39 11.26 12.78 11.16 13.14 11.28C14.33 11.65 15.6 11.84 16.92 11.84C17.52 11.84 18 12.32 18 12.92V15.92C18 16.52 17.52 17 16.92 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Telefonischer Support</h3>
+          <div class="contact-phone">
+            <a href="tel:+4959218791730">+49 5921 879 173 0</a>
+          </div>
+          <p class="contact-hours">Montag – Freitag: 9:00 – 17:00 Uhr</p>
+          <div class="contact-links">
+            <a href="{{ page.metafields.custom.callback_url | default: '/pages/rueckruf' }}" class="contact-link">
+              📞 Rückruf vereinbaren
+            </a>
+          </div>
+        </div>
+
+        <!-- E-Mail Support -->
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="m22 7-10 5L2 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>E-Mail Support</h3>
+          <div class="contact-email">
+            <a href="mailto:{{ page.metafields.custom.email | default: 'kontakt@luada.de' }}">
+              {{ page.metafields.custom.email | default: 'kontakt@luada.de' }}
+            </a>
+          </div>
+          <p>Antwort innerhalb von 24 Stunden</p>
+          <div class="contact-links">
+            <a href="#kontakt-formular" class="contact-link">
+              ✉️ Nachricht schreiben
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Chat -->
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 11h-2v2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="8" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Live Chat</h3>
+          <p>Sofortige Hilfe online</p>
+          <p class="contact-hours">Montag – Freitag: 9:00 – 17:00 Uhr</p>
+          <div class="contact-links">
+            <a href="{{ page.metafields.custom.livechat_url | default: '/pages/livechat' }}" class="contact-link">
+              💬 Chat starten
+            </a>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        {% if page.metafields.custom.whatsapp_number %}
+        <div class="contact-method">
+          <div class="contact-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>WhatsApp</h3>
+          <div class="contact-phone">
+            <a href="https://wa.me/{{ page.metafields.custom.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}">
+              {{ page.metafields.custom.whatsapp_number }}
+            </a>
+          </div>
+          <p>Schnelle Antworten per Nachricht</p>
+          <div class="contact-links">
+            <a href="https://wa.me/{{ page.metafields.custom.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}" class="contact-link" target="_blank">
+              📱 WhatsApp öffnen
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontaktformular Section -->
+  <section class="contact-form-section" id="kontakt-formular">
+    <div class="container">
+      <div class="form-content">
+        <div class="form-intro">
+          <h2>Schreiben Sie uns</h2>
+          <p>Haben Sie spezielle Fragen oder möchten Sie ein individuelles Angebot? Füllen Sie einfach das Formular aus und wir melden uns zeitnah bei Ihnen.</p>
+          
+          <!-- Häufige Anfragen -->
+          <div class="quick-topics">
+            <h4>Häufige Themen:</h4>
+            <div class="topic-tags">
+              <span class="topic-tag">🛍️ Produktberatung</span>
+              <span class="topic-tag">📦 Versand & Lieferung</span>
+              <span class="topic-tag">🔄 Rückgabe & Umtausch</span>
+              <span class="topic-tag">💳 Zahlung & Rechnung</span>
+              <span class="topic-tag">🔧 Technischer Support</span>
+              <span class="topic-tag">🎁 Großbestellungen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Klaviyo Formular Platzhalter -->
+        <div class="contact-form-container">
+          {% comment %}
+            KLAVIYO FORMULAR INTEGRATION
+            
+            Hier wird das Klaviyo Kontaktformular eingebunden.
+            Ersetzen Sie diesen Kommentar mit Ihrem Klaviyo Embed Code:
+            
+            Beispiel für Klaviyo Integration:
+            {% raw %}
+            <div class="klaviyo-form-[FORM-ID]"></div>
+            <script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=[COMPANY-ID]"></script>
+            {% endraw %}
+            
+            Oder für Klaviyo Form als Liquid Code:
+            {% render 'klaviyo-contact-form' %}
+          {% endcomment %}
+          
+          <!-- Fallback Formular (wird durch Klaviyo ersetzt) -->
+          <div class="fallback-form">
+            <div class="form-placeholder">
+              <div class="placeholder-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="m22 6-10 5L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Kontaktformular</h3>
+              <p><strong>Hier wird das Klaviyo Kontaktformular eingebunden.</strong></p>
+              <p>Das Formular sollte folgende Felder enthalten:</p>
+              <ul class="form-fields-list">
+                <li>✓ Vorname und Nachname</li>
+                <li>✓ E-Mail-Adresse *</li>
+                <li>✓ Telefonnummer (optional)</li>
+                <li>✓ Betreff/Thema</li>
+                <li>✓ Nachricht *</li>
+                <li>✓ Datenschutz-Checkbox *</li>
+              </ul>
+              <div class="integration-note">
+                <p><em>Integration: Fügen Sie hier Ihren Klaviyo Form Embed Code ein</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unternehmensinformationen Section -->
+  <section class="company-info-section">
+    <div class="container">
+      <div class="company-info-grid">
+        <!-- Kontaktdaten -->
+        <div class="info-box">
+          <h3>📍 Kontaktdaten</h3>
+          <div class="info-content">
+            <div class="info-item">
+              <strong>{{ page.metafields.custom.company_name | default: 'LUADA eHealth Solutions GmbH' }}</strong>
+            </div>
+            <div class="info-item">
+              {{ page.metafields.custom.street_address | default: 'Twentestr. 1A' }}
+            </div>
+            <div class="info-item">
+              {{ page.metafields.custom.postal_code | default: '48527' }} {{ page.metafields.custom.city | default: 'Nordhorn' }}
+            </div>
+            <div class="info-item">
+              {{ page.metafields.custom.country | default: 'Deutschland' }}
+            </div>
+            
+            <!-- Google Maps Integration -->
+            <div class="maps-container">
+              <div class="maps-embed">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2436.849!2d7.0745!3d52.4305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b8c8f8f8f8f8f8%3A0x1234567890abcdef!2sTwentestr.%201A%2C%2048527%20Nordhorn%2C%20Deutschland!5e0!3m2!1sde!2sde!4v1697975400000!5m2!1sde!2sde"
+                  width="100%" 
+                  height="200" 
+                  style="border:0; border-radius: 10px;" 
+                  allowfullscreen="" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="LUADA eHealth Solutions GmbH Standort">
+                </iframe>
+              </div>
+              <div class="maps-links">
+                <a href="https://www.google.com/maps/dir//Twentestr.+1A,+48527+Nordhorn" 
+                   target="_blank" 
+                   rel="noopener"
+                   class="maps-link">
+                  🗺️ Route planen
+                </a>
+                <a href="https://www.google.com/maps/place/Twentestr.+1A,+48527+Nordhorn" 
+                   target="_blank" 
+                   rel="noopener"
+                   class="maps-link">
+                  📍 In Google Maps öffnen
+                </a>
+              </div>
+            </div>
+            
+            <div class="location-note">
+              <em>Termine vor Ort nur nach Absprache möglich</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geschäftszeiten -->
+        <div class="info-box">
+          <h3>🕒 Öffnungszeiten</h3>
+          <div class="info-content">
+            <div class="opening-hours">
+              {% if page.metafields.custom.opening_hours %}
+                {{ page.metafields.custom.opening_hours }}
+              {% else %}
+                <div class="hours-item">
+                  <span class="day">Montag - Freitag:</span>
+                  <span class="time">9:00 - 17:00 Uhr</span>
+                </div>
+                <div class="hours-item">
+                  <span class="day">Samstag:</span>
+                  <span class="time">Geschlossen</span>
+                </div>
+                <div class="hours-item">
+                  <span class="day">Sonntag:</span>
+                  <span class="time">Geschlossen</span>
+                </div>
+              {% endif %}
+            </div>
+            <p class="hours-note">Außerhalb der Geschäftszeiten erreichen Sie uns per E-Mail</p>
+          </div>
+        </div>
+
+        <!-- Rechtliches -->
+        <div class="info-box">
+          <h3>📄 Rechtliche Informationen</h3>
+          <div class="info-content">
+            {% if page.metafields.custom.company_registration %}
+              <div class="info-item">
+                <strong>Handelsregister:</strong> {{ page.metafields.custom.company_registration }}
+              </div>
+            {% endif %}
+            {% if page.metafields.custom.vat_number %}
+              <div class="info-item">
+                <strong>USt-IdNr.:</strong> {{ page.metafields.custom.vat_number }}
+              </div>
+            {% endif %}
+            {% if page.metafields.custom.tax_number %}
+              <div class="info-item">
+                <strong>Steuernummer:</strong> {{ page.metafields.custom.tax_number }}
+              </div>
+            {% endif %}
+            <div class="legal-links">
+              <a href="/pages/impressum">Impressum</a>
+              <a href="/pages/datenschutz">Datenschutz</a>
+              <a href="/pages/agb">AGB</a>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media & Zusätzliche Kanäle -->
+  {% if page.metafields.custom.show_social_media %}
+  <section class="social-media-section">
+    <div class="container">
+      <h2 class="section-title">Folgen Sie uns</h2>
+      <p class="social-intro">Bleiben Sie über Neuigkeiten, Angebote und Updates informiert:</p>
+      
+      <div class="social-links">
+        {% if page.metafields.custom.facebook_url %}
+          <a href="{{ page.metafields.custom.facebook_url }}" class="social-link facebook" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook
+          </a>
+        {% endif %}
+
+        {% if page.metafields.custom.instagram_url %}
+          <a href="{{ page.metafields.custom.instagram_url }}" class="social-link instagram" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Instagram
+          </a>
+        {% endif %}
+
+        {% if page.metafields.custom.youtube_url %}
+          <a href="{{ page.metafields.custom.youtube_url }}" class="social-link youtube" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            YouTube
+          </a>
+        {% endif %}
+
+        {% if page.metafields.custom.tiktok_url %}
+          <a href="{{ page.metafields.custom.tiktok_url }}" class="social-link tiktok" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+            </svg>
+            TikTok
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+<!-- Custom CSS einbinden -->
+<link rel="stylesheet" href="{{ 'kontakt.css' | asset_url }}">
+
+<!-- JavaScript für erweiterte Funktionalität -->
+<script>
+  // Smooth Scrolling für interne Links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Animationen bei Scroll
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-in');
+      }
+    });
+  }, observerOptions);
+
+  // Elemente für Animation beobachten
+  document.querySelectorAll('.contact-method, .info-box, .social-link').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Topic Tags interaktiv machen
+  document.querySelectorAll('.topic-tag').forEach(tag => {
+    tag.addEventListener('click', function() {
+      const topic = this.textContent.trim();
+      // Kann verwendet werden, um das Formular mit dem Thema vorzufüllen
+      console.log('Gewähltes Thema:', topic);
+    });
+  });
+
+  // Telefonnummern formatieren
+  document.querySelectorAll('a[href^="tel:"]').forEach(tel => {
+    tel.addEventListener('click', function() {
+      // Analytics Event für Telefonanrufe
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'phone_call', {
+          'event_category': 'contact',
+          'event_label': this.href
+        });
+      }
+    });
+  });
+
+  // E-Mail Links tracken
+  document.querySelectorAll('a[href^="mailto:"]').forEach(email => {
+    email.addEventListener('click', function() {
+      // Analytics Event für E-Mail Klicks
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'email_click', {
+          'event_category': 'contact',
+          'event_label': this.href
+        });
+      }
+    });
+  });
+</script>
