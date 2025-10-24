@@ -20,7 +20,7 @@
         }
         .hero-section {
             padding: 80px 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #2bc7ce 0%, #23a6ac 100%);
             color: white;
         }
         .hero-content {
@@ -73,39 +73,89 @@
             width: 80px;
             height: 80px;
             margin: 0 auto 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #2bc7ce 0%, #23a6ac 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(43, 199, 206, 0.25);
         }
         .contact-phone a {
-            color: #667eea;
+            color: #2bc7ce;
             text-decoration: none;
             font-size: 1.5rem;
             font-weight: 700;
         }
         .contact-link {
-            color: #667eea;
+            color: #2bc7ce;
             text-decoration: none;
-            padding: 8px 16px;
+            padding: 12px 20px;
             border-radius: 25px;
-            background: rgba(102, 126, 234, 0.1);
+            background: rgba(43, 199, 206, 0.1);
             font-size: 0.95rem;
+            font-weight: 600;
             transition: all 0.3s ease;
+            border: 1px solid rgba(43, 199, 206, 0.2);
         }
         .contact-link:hover {
-            background: rgba(102, 126, 234, 0.2);
+            background: rgba(43, 199, 206, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(43, 199, 206, 0.15);
         }
-        .preview-note {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
-            color: #856404;
+
+        /* Ansprechpartner Styles */
+        .team-member-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+        .member-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #2bc7ce;
+            box-shadow: 0 6px 20px rgba(43, 199, 206, 0.25);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .member-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(43, 199, 206, 0.35);
+        }
+        .member-info {
+            flex: 1;
+        }
+        .member-name {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .member-title {
+            font-size: 1.3rem;
+            color: #2bc7ce;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .member-description {
+            color: #495057;
+            line-height: 1.7;
+        }
+        .member-description p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .member-description p:last-child {
+            margin-bottom: 0;
         }
         @media (max-width: 768px) {
             .hero-content {
@@ -115,14 +165,42 @@
             .hero-text h1 {
                 font-size: 2rem;
             }
+            .team-member-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                padding: 40px 30px;
+            }
+            .member-image {
+                width: 130px;
+                height: 130px;
+            }
+            .member-name {
+                font-size: 1.8rem;
+            }
+            .member-title {
+                font-size: 1.1rem;
+            }
+            .member-description p {
+                font-size: 1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .team-member-container {
+                padding: 30px 20px;
+            }
+            .member-image {
+                width: 110px;
+                height: 110px;
+            }
+            .member-name {
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="preview-note">
-        <strong>🚀 Shopify Kontakt-Seite Preview</strong><br>
-        Dies ist eine Vorschau der Kontakt-Seite. In Shopify wird das komplette liquid Template mit allen dynamischen Inhalten verwendet.
-    </div>
+
 
     <!-- Hero Section -->
     <section class="hero-section">
@@ -133,6 +211,33 @@
                     <p class="hero-subtitle">Wir sind für Sie da!</p>
                     <div class="hero-description">
                         <p>Haben Sie Fragen zu unseren Produkten oder benötigen Sie Unterstützung? Unser freundliches Team steht Ihnen gerne zur Verfügung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ansprechpartner Section -->
+    <section style="padding: 80px 0; background: white;">
+        <div class="container">
+            <h2 class="section-title">Ihr Ansprechpartner</h2>
+            
+            <div class="team-member-container">
+                <div>
+                    <img src="https://cdn.shopify.com/s/files/1/0549/4469/4522/files/Jonah_Sandmann.webp?v=1761288240" 
+                         alt="Jonah Sandmann - Gründer LUADA" 
+                         class="member-image">
+                </div>
+                <div class="member-info">
+                    <h3 class="member-name">Jonah Sandmann</h3>
+                    <p class="member-title">Gründer & Geschäftsführer</p>
+                    <div class="member-description">
+                        <p>
+                            Als Gründer von LUADA liegt mir die Sicherheit und das Wohlbefinden unserer Kunden besonders am Herzen. Seit Jahren entwickle ich mit meinem Team innovative Lösungen, die Senioren ein selbstbestimmtes Leben ermöglichen.
+                        </p>
+                        <p>
+                            Haben Sie Fragen zu unseren Produkten oder benötigen Sie eine persönliche Beratung? Mein Team und ich sind gerne für Sie da und helfen Ihnen dabei, die passende Sicherheitslösung zu finden.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -204,7 +309,7 @@
             <div style="text-align: center; max-width: 600px; margin: 0 auto;">
                 <h2>Schreiben Sie uns</h2>
                 <div style="background: #f8f9fa; padding: 40px; border-radius: 20px; margin-top: 40px;">
-                    <div style="color: #667eea; font-size: 3rem; margin-bottom: 20px;">📋</div>
+                        <div style="color: #2bc7ce; font-size: 3rem; margin-bottom: 20px;">📋</div>
                     <h3>Klaviyo Kontaktformular</h3>
                     <p><strong>Hier wird das Klaviyo Kontaktformular eingebunden.</strong></p>
                     <div style="text-align: left; margin: 20px 0; max-width: 400px; margin-left: auto; margin-right: auto;">
@@ -218,8 +323,8 @@
                             <li>✓ Datenschutz-Checkbox *</li>
                         </ul>
                     </div>
-                    <div style="background: rgba(102, 126, 234, 0.1); padding: 20px; border-radius: 10px; margin-top: 20px;">
-                        <p style="color: #667eea; font-style: italic; margin: 0;">
+                    <div style="background: rgba(43, 199, 206, 0.1); padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #2bc7ce;">
+                        <p style="color: #2bc7ce; font-style: italic; margin: 0;">
                             <em>Integration: Fügen Sie hier Ihren Klaviyo Form Embed Code ein</em>
                         </p>
                     </div>
@@ -254,22 +359,11 @@
                                     title="LUADA eHealth Solutions GmbH Standort">
                                 </iframe>
                             </div>
-                            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                                <a href="https://www.google.com/maps/dir//Twentestr.+1A,+48527+Nordhorn" 
-                                   target="_blank" 
-                                   style="display: inline-flex; align-items: center; gap: 6px; color: #667eea; text-decoration: none; font-size: 0.9rem; padding: 8px 15px; border-radius: 20px; background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.2); transition: all 0.3s ease;">
-                                    🗺️ Route planen
-                                </a>
-                                <a href="https://www.google.com/maps/place/Twentestr.+1A,+48527+Nordhorn" 
-                                   target="_blank" 
-                                   style="display: inline-flex; align-items: center; gap: 6px; color: #667eea; text-decoration: none; font-size: 0.9rem; padding: 8px 15px; border-radius: 20px; background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.2); transition: all 0.3s ease;">
-                                    📍 In Google Maps öffnen
-                                </a>
-                            </div>
+
                         </div>
                         
-                        <div style="margin-top: 20px; padding: 15px; background: rgba(102, 126, 234, 0.1); border-radius: 8px; border-left: 3px solid #667eea;">
-                            <em style="color: #667eea; font-size: 0.95rem;">Termine vor Ort nur nach Absprache möglich</em>
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(43, 199, 206, 0.1); border-radius: 8px; border-left: 3px solid #2bc7ce;">
+                            <em style="color: #2bc7ce; font-size: 0.95rem;">Termine vor Ort nur nach Absprache möglich</em>
                         </div>
                     </div>
                 </div>
@@ -280,15 +374,15 @@
                     <div>
                         <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
                             <span style="font-weight: 600;">Montag - Freitag:</span>
-                            <span style="color: #667eea; font-weight: 500;">9:00 - 17:00 Uhr</span>
+                            <span style="color: #2bc7ce; font-weight: 500;">9:00 - 17:00 Uhr</span>
                         </div>
                         <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
                             <span style="font-weight: 600;">Samstag:</span>
-                            <span style="color: #667eea; font-weight: 500;">Geschlossen</span>
+                            <span style="color: #2bc7ce; font-weight: 500;">Geschlossen</span>
                         </div>
                         <div style="display: flex; justify-content: space-between; padding: 8px 0;">
                             <span style="font-weight: 600;">Sonntag:</span>
-                            <span style="color: #667eea; font-weight: 500;">Geschlossen</span>
+                            <span style="color: #2bc7ce; font-weight: 500;">Geschlossen</span>
                         </div>
                         <p style="font-size: 0.9rem; color: #999; font-style: italic; margin-top: 15px;">Außerhalb der Geschäftszeiten erreichen Sie uns per E-Mail</p>
                     </div>
@@ -299,27 +393,7 @@
         </div>
     </section>
 
-    <div class="preview-note" style="margin: 40px 20px;">
-        <h3>📋 Vollständige Funktionalität</h3>
-        <p><strong>Diese Preview zeigt nur einen Ausschnitt.</strong> Das vollständige Template enthält:</p>
-        <ul>
-            <li>✅ Vollständige Shopify Liquid Integration</li>
-            <li>✅ Dynamische Metafelder für alle Inhalte</li>
-            <li>✅ SEO Schema.org Integration</li>
-            <li>✅ Klaviyo Formular Integration (vorbereitet)</li>
-            <li>✅ Responsive CSS für alle Geräte</li>
-            <li>✅ Animationen und Interaktivität</li>
-            <li>✅ Social Media Integration</li>
-            <li>✅ Analytics Tracking Events</li>
-        </ul>
-        
-        <h4>📂 Dateien zur Installation:</h4>
-        <ul>
-            <li><code>kontakt.liquid</code> → Shopify Template</li>
-            <li><code>kontakt.css</code> → Stylesheet</li>
-            <li><code>README.md</code> → Vollständige Dokumentation</li>
-        </ul>
-    </div>
+
 
 </body>
 </html>

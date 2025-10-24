@@ -455,29 +455,13 @@
     });
   });
 
-  // Telefonnummern formatieren
+  // Telefonnummern formatieren für bessere Accessibility
   document.querySelectorAll('a[href^="tel:"]').forEach(tel => {
-    tel.addEventListener('click', function() {
-      // Analytics Event für Telefonanrufe
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'phone_call', {
-          'event_category': 'contact',
-          'event_label': this.href
-        });
-      }
-    });
+    tel.setAttribute('aria-label', 'Telefonnummer anrufen: ' + tel.textContent);
   });
 
-  // E-Mail Links tracken
+  // E-Mail Links für bessere Accessibility
   document.querySelectorAll('a[href^="mailto:"]').forEach(email => {
-    email.addEventListener('click', function() {
-      // Analytics Event für E-Mail Klicks
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'email_click', {
-          'event_category': 'contact',
-          'event_label': this.href
-        });
-      }
-    });
+    email.setAttribute('aria-label', 'E-Mail senden an: ' + email.textContent);
   });
 </script>
